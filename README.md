@@ -84,6 +84,19 @@ children may produce a larger block. This is not a fixed-memory scanner or viewe
 - The canvas itself does not expose a separate screen-reader element for every
   rectangle; folder contents provides the text alternative.
 
+## Developer cleanup checklist
+
+`disk-treemap` is strictly read-only: it shows where disk space goes, then lets you
+decide what to clean. See [docs/dev-cleanup-checklist.md](docs/dev-cleanup-checklist.md)
+for a practical developer audit and cleanup checklist covering:
+
+- **Companion tools**: `ncdu`, `npkill`, and `DevCleaner for Xcode` alongside `disk-treemap`.
+- **Xcode & iOS**: `DerivedData` (global & local), CoreDevice install deltas, SwiftPM/Clang caches, simulators, runtimes, and Archives.
+- **Web & package managers**: Homebrew, `npm`/`pnpm`/`uv`/`pip` caches, and stale `node_modules`.
+- **Containers**: Docker prune (without touching volumes) and Colima VM `fstrim`.
+- **AI agents & Git worktrees**: safe removal of clean merged worktrees, session retention/deletion, SQLite `VACUUM`, and local model checks.
+- **macOS APFS snapshots & pending OS updates**: diagnosing space that does not immediately rebound.
+
 ## What is measured
 
 The scanner reads directory entries and file metadata, **not file contents**.
